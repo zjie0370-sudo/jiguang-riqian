@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>吉光日签 · 运营看板</title>
+<style>
+  :root{
+    --bg:#0f1224; --panel:#171a34; --line:#2a2e54;
+    --gold:#e8c478; --gold-soft:#f5dfa8; --ink:#eae6d8; --dim:#a8a8c5;
+    --green:#4caf7a; --blue:#4f8cff; --red:#e3644d; --purple:#9a6bff;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+       background:radial-gradient(900px 700px at 10% -10%,#1f1f50 0%,transparent 60%),
+                  radial-gradient(800px 600px at 110% 20%,#30215c 0%,transparent 55%),
+                  var(--bg);
+       color:var(--ink); min-height:100vh;}
+  .wrap{max-width:1200px;margin:0 auto;padding:24px;}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+  header h1{margin:0;font-size:22px;letter-spacing:2px;
+            background:linear-gradient(90deg,var(--gold),var(--gold-soft));
+            -webkit-background-clip:text;background-clip:text;color:transparent;}
+  header .meta{color:var(--dim);font-size:12px;}
+  header button{background:transparent;border:1px solid var(--gold);color:var(--gold);
+                padding:6px 14px;border-radius:18px;cursor:pointer;font-size:12px;}
+  header button:hover{background:rgba(232,196,120,.1);}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;}
+  .kpi .label{font-size:12px;color:var(--dim);letter-spacing:1px;}
+  .kpi .value{font-size:30px;font-weight:700;margin-top:8px;
+              background:linear-gradient(90deg,var(--gold),var(--gold-soft));
+              -webkit-background-clip:text;background-clip:text;color:transparent;}
+  .kpi .sub{font-size:11px;color:var(--dim);margin-top:4px;}
+  .grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;}
+  .card h3{margin:0 0 14px 0;font-size:14px;color:var(--gold-soft);letter-spacing:1px;display:flex;align-items:center;gap:8px;}
+  .card h3::before{content:'';width:4px;height:14px;background:var(--gold);border-radius:2px;}
+  table{width:100%;border-collapse:collapse;font-size:12px;}
+  table th,table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);}
+  table th{color:var(--dim);font-weight:500;font-size:11px;}
+  table tr:hover td{background:rgba(255,255,255,.02);}
+  .bar{height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;min-width:80px;}
+  .bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--gold-soft),var(--gold));border-radius:4px;}
+  .funnel-row{display:flex;align-items:center;gap:10px;margin:8px 0;}
+  .funnel-row .name{width:110px;font-size:12px;color:var(--dim);}
+  .funnel-row .num{width:50px;text-align:right;font-size:13px;color:var(--gold-soft);font-weight:600;}
+  .funnel-row .rate{width:50px;text-align:right;font-size:11px;color:var(--dim);}
+  .tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;}
+  .tag.pv{background:rgba(79,140,255,.15);color:var(--blue);}
+  .tag.uv{background:rgba(76,175,122,.15);color:var(--green);}
+  .tag.pay{background:rgba(232,100,77,.15);color:var(--red);}
+  .tag.gen{background:rgba(154,107,255,.15);color:var(--purple);}
+  .chart{display:flex;align-items:flex-end;gap:4px;height:140px;padding:8px 4px;border-bottom:1px solid var(--line);}
+  .chart .col{flex:1;background:linear-gradient(180deg,var(--gold),var(--gold-deep,#b88a3a));
+              border-radius:3px 3px 0 0;min-height:2px;position:relative;cursor:pointer;transition:.2s;}
+  .chart .col:hover{opacity:.85;}
+  .chart .col .tip{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);
+                    background:#000;color:#fff;padding:4px 8px;font-size:11px;border-radius:4px;
+                    white-space:nowrap;display:none;margin-bottom:4px;}
+  .chart .col:hover .tip{display:block;}
+  .xlabel{display:flex;gap:4px;padding:4px;}
+  .xlabel>div{flex:1;text-align:center;font-size:10px;color:var(--dim);}
+  @media (max-width:820px){
+    .kpis{grid-template-columns:repeat(2,1fr);}
+    .grid{grid-template-columns:1fr;}
+  }
+  .empty{text-align:center;color:var(--dim);font-size:12px;padding:30px 0;}
+  .loader{text-align:center;color:var(--gold);padding:40px;font-size:13px;}
+  .legend{font-size:11px;color:var(--dim);margin-top:6px;}
+  code{background:rgba(255,255,255,.06);padding:1px 6px;border-radius:3px;font-size:11px;color:var(--gold-soft);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🜚 吉光日签 · 运营看板</h1>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <div class="meta" id="meta">加载中…</div>
+      <button onclick="loadData()">刷新</button>
+    </div>
+  </header>
+
+  <div id="app" class="loader">🌟 正在读取数据…</div>
+</div>
+
+<script>
+function fmt(n){ return (n||0).toLocaleString(); }
+function pct(a,b){ if(!b) return '0%'; return Math.round(a/b*1000)/10 + '%'; }
+
+async function loadData(){
+  document.getElementById('app').innerHTML = '<div class="loader">🌟 正在读取数据…</div>';
+  try{
+    const r = await fetch('/api/stats',{cache:'no-store'});
+    if(r.status===401){ location.reload(); return; }
+    const d = await r.json();
+    if(!d.ok){ document.getElementById('app').innerHTML = '<div class="empty">读取失败：'+(d.err||'')+'</div>'; return; }
+    render(d);
+  }catch(e){
+    document.getElementById('app').innerHTML = '<div class="empty">网络错误：'+e.message+'</div>';
+  }
+}
+
+function render(d){
+  document.getElementById('meta').textContent = '数据截止 ' + new Date().toLocaleString('zh-CN');
+  const EVENT_NAMES = {
+    page_view:'页面浏览', start_divining:'开始求签', view_change:'视图切换',
+    result_show:'结果页曝光', unlock_click:'解锁点击', pay_confirm:'支付确认',
+    restart:'再签一次', share_click:'分享点击'
+  };
+  const WEAK_NAMES = { career:'事业', love:'情感', wealth:'财富', health:'健康' };
+
+  const daily = d.daily || [];
+  const maxPV = Math.max(1, ...daily.map(x=>x.pv));
+  const chartHtml = daily.length
+    ? `<div class="chart">${daily.map(x=>`
+        <div class="col" style="height:${Math.max(2, x.pv/maxPV*130)}px">
+          <div class="tip">${x.day}<br>PV ${x.pv} · UV ${x.uv}</div>
+        </div>`).join('')}</div>
+       <div class="xlabel">${daily.map(x=>`<div>${x.day.slice(5)}</div>`).join('')}</div>`
+    : '<div class="empty">暂无数据</div>';
+
+  const funnelSteps = [
+    ['page_view','页面浏览'],
+    ['start_divining','开始求签'],
+    ['result_show','获得结果'],
+    ['unlock_click','点击解锁'],
+    ['pay_confirm','确认支付'],
+  ];
+  const base = d.funnel.page_view || 1;
+  const funnelHtml = funnelSteps.map(([k,n])=>{
+    const v = d.funnel[k]||0;
+    const width = Math.max(2, v/base*100);
+    return `<div class="funnel-row">
+      <div class="name">${n}</div>
+      <div class="bar"><span style="width:${width}%"></span></div>
+      <div class="num">${fmt(v)}</div>
+      <div class="rate">${pct(v,base)}</div>
+    </div>`;
+  }).join('');
+
+  const weakTotal = Object.values(d.weakCount||{}).reduce((a,b)=>a+b,0);
+  const weakHtml = weakTotal
+    ? Object.entries(d.weakCount).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`
+        <div class="funnel-row">
+          <div class="name">${WEAK_NAMES[k]||k}</div>
+          <div class="bar"><span style="width:${v/weakTotal*100}%"></span></div>
+          <div class="num">${fmt(v)}</div>
+          <div class="rate">${pct(v,weakTotal)}</div>
+        </div>`).join('')
+    : '<div class="empty">暂无结果数据</div>';
+
+  const eventsHtml = Object.entries(d.byEvent||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`
+    <tr><td>${EVENT_NAMES[k]||k}</td><td style="text-align:right">${fmt(v)}</td></tr>
+  `).join('') || '<tr><td colspan=2 class="empty">无</td></tr>';
+
+  const cityHtml = (d.cities||[]).map(([k,v])=>`
+    <tr><td>${k||'未知'}</td><td style="text-align:right">${fmt(v)}</td></tr>
+  `).join('') || '<tr><td colspan=2 class="empty">本地开发环境无地理信息</td></tr>';
+
+  const referHtml = (d.refer||[]).map(([k,v])=>`
+    <tr><td>${k||'直接访问'}</td><td style="text-align:right">${fmt(v)}</td></tr>
+  `).join('') || '<tr><td colspan=2 class="empty">暂无外部来源</td></tr>';
+
+  const recent = (d.recent||[]).slice(0,30);
+  const recentHtml = recent.length
+    ? recent.map(r=>{
+        const t = new Date(r.ts).toLocaleString('zh-CN',{hour12:false});
+        const tagClass = r.event==='page_view'?'pv'
+                        : r.event==='pay_confirm'?'pay'
+                        : r.event==='unlock_click'?'pay'
+                        : r.event.includes('view')||r.event==='start_divining'?'gen':'uv';
+        const pr = Object.entries(r.props||{}).slice(0,3)
+                   .map(([k,v])=>`${k}=${typeof v==='object'?JSON.stringify(v):v}`).join(' · ');
+        return `<tr>
+          <td style="color:var(--dim);white-space:nowrap">${t}</td>
+          <td><span class="tag ${tagClass}">${EVENT_NAMES[r.event]||r.event}</span></td>
+          <td><code>${r.vid}</code></td>
+          <td style="color:var(--dim)">${r.city||'-'}</td>
+          <td style="color:var(--dim);font-size:11px">${pr}</td>
+        </tr>`;
+      }).join('')
+    : '<tr><td colspan=5 class="empty">暂无事件</td></tr>';
+
+  document.getElementById('app').innerHTML = `
+    <div class="kpis">
+      <div class="kpi"><div class="label">累计 PV</div><div class="value">${fmt(d.total.pv)}</div><div class="sub">页面浏览次数</div></div>
+      <div class="kpi"><div class="label">累计 UV</div><div class="value">${fmt(d.total.uv)}</div><div class="sub">独立访客数</div></div>
+      <div class="kpi"><div class="label">完成求签</div><div class="value">${fmt(d.funnel.result_show||0)}</div><div class="sub">结果页曝光次数</div></div>
+      <div class="kpi"><div class="label">付费点击</div><div class="value">${fmt(d.funnel.unlock_click||0)}</div><div class="sub">¥6.6 解锁按钮点击</div></div>
+    </div>
+
+    <div class="card">
+      <h3>近期访问趋势（按日）</h3>
+      ${chartHtml}
+      <div class="legend">柱高代表 PV，悬浮可查看 UV / 会话数</div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h3>核心转化漏斗</h3>
+          ${funnelHtml}
+          <div class="legend">从页面浏览到付费确认的逐层转化率</div>
+        </div>
+
+        <div class="card">
+          <h3>实时事件流（最近 30 条）</h3>
+          <table>
+            <thead><tr><th>时间</th><th>事件</th><th>访客</th><th>地域</th><th>属性</th></tr></thead>
+            <tbody>${recentHtml}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>关注方向分布</h3>
+          ${weakHtml}
+          <div class="legend">用户被温婉提示"需悉心照拂"的方向</div>
+        </div>
+
+        <div class="card">
+          <h3>事件总览</h3>
+          <table><tbody>${eventsHtml}</tbody></table>
+        </div>
+
+        <div class="card">
+          <h3>城市 TOP 10</h3>
+          <table><tbody>${cityHtml}</tbody></table>
+        </div>
+
+        <div class="card">
+          <h3>来源 TOP 10</h3>
+          <table><tbody>${referHtml}</tbody></table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+loadData();
+setInterval(loadData, 60000); // 每分钟自动刷新
+</script>
+</body>
+</html>

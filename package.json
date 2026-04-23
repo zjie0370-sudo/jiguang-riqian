@@ -1,0 +1,7 @@
+{
+  "name": "fortune-h5",
+  "version": "1.0.0",
+  "private": true,
+  "description": "吉光日签 · 东方心灵指引 H5",
+  "engines": { "node": ">=18" }
+}

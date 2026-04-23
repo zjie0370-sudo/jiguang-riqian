@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0b1030" />
+<title>吉光日签 · 东方心灵指引</title>
+<meta name="description" content="每日一签，给心一个温柔的方向。东方美学 × 心灵陪伴 × 每日自省。" />
+<meta name="keywords" content="吉光日签,心灵日签,东方美学,每日一签,正念,自省" />
+<meta property="og:title" content="吉光日签 · 东方心灵指引" />
+<meta property="og:description" content="观心 · 明意 · 行善｜每日一签，给心一个温柔的方向。" />
+<meta property="og:type" content="website" />
+<style>
+  :root{
+    --bg-0:#07091c;
+    --bg-1:#101640;
+    --bg-2:#1b1f55;
+    --gold:#e8c478;
+    --gold-soft:#f5dfa8;
+    --gold-deep:#b88a3a;
+    --ink:#eae6d8;
+    --ink-dim:#c9c3ae;
+    --red:#c8433a;
+    --line:rgba(232,196,120,.35);
+    --glass:rgba(255,255,255,.04);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Noto Serif SC",serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 800px at 20% -10%, #2a2170 0%, transparent 60%),
+      radial-gradient(1000px 900px at 110% 30%, #3a1b5c 0%, transparent 55%),
+      radial-gradient(800px 600px at 50% 110%, #1a2a6b 0%, transparent 55%),
+      linear-gradient(180deg, var(--bg-0), var(--bg-1));
+    min-height:100%;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* 星空粒子层 */
+  .stars{
+    position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+  }
+  .stars span{
+    position:absolute;border-radius:50%;
+    background:#fff;opacity:.7;
+    animation:twinkle 3s infinite ease-in-out;
+    box-shadow:0 0 6px #fff, 0 0 12px rgba(232,196,120,.6);
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:.25;transform:scale(.8);}
+    50%{opacity:1;transform:scale(1.2);}
+  }
+  /* 应用容器 */
+  .app{
+    position:relative;z-index:2;
+    max-width:480px;margin:0 auto;
+    min-height:100vh;
+    padding:28px 22px 60px;
+    display:flex;flex-direction:column;
+  }
+  /* 顶部徽章 */
+  .brand{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:6px 0 10px;
+  }
+  .brand .seal{
+    width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold);font-weight:600;font-size:15px;
+    background:radial-gradient(circle at 30% 30%, rgba(232,196,120,.25), transparent 60%);
+    letter-spacing:1px;
+  }
+  .brand .name{
+    font-size:15px;color:var(--gold-soft);letter-spacing:6px;
+  }
+  .hr-gold{
+    height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);
+    margin:8px 0 18px;
+  }
+  /* 页面切换 */
+  .view{display:none;animation:fadeUp .5s ease both;}
+  .view.active{display:block;}
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(14px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  /* ========== 首页 ========== */
+  .hero{
+    text-align:center;padding:30px 6px 20px;
+  }
+  .hero h1{
+    font-family:"Noto Serif SC","STSong","SimSun",serif;
+    font-weight:600;letter-spacing:8px;
+    font-size:38px;margin:12px 0 6px;
+    background:linear-gradient(180deg,#fff7dd 0%,var(--gold) 60%,var(--gold-deep) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 30px rgba(232,196,120,.25);
+  }
+  .hero .sub{
+    color:var(--ink-dim);font-size:13px;letter-spacing:4px;margin-bottom:24px;
+  }
+  .hero .mantra{
+    color:var(--gold-soft);font-size:14px;line-height:1.9;
+    letter-spacing:2px;opacity:.9;margin:10px 20px 28px;
+  }
+  /* 星盘 */
+  .orb{
+    width:260px;height:260px;margin:10px auto 26px;position:relative;
+  }
+  .orb svg{width:100%;height:100%;display:block;}
+  .orb .ring-outer{animation:spin 40s linear infinite;transform-origin:center;}
+  .orb .ring-inner{animation:spin 26s linear infinite reverse;transform-origin:center;}
+  .orb .core{animation:breath 4s ease-in-out infinite;transform-origin:center;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes breath{
+    0%,100%{filter:drop-shadow(0 0 8px rgba(232,196,120,.6));}
+    50%{filter:drop-shadow(0 0 22px rgba(232,196,120,1));}
+  }
+  .btn-primary{
+    display:block;width:100%;max-width:320px;margin:0 auto;
+    padding:16px 20px;border:none;cursor:pointer;
+    background:linear-gradient(180deg,#fce7b0,var(--gold) 55%,var(--gold-deep));
+    color:#2a1a05;font-size:16px;letter-spacing:6px;font-weight:600;
+    border-radius:999px;
+    box-shadow:
+      0 10px 30px rgba(232,196,120,.35),
+      inset 0 1px 0 rgba(255,255,255,.6),
+      inset 0 -2px 0 rgba(0,0,0,.1);
+    transition:transform .2s;
+  }
+  .btn-primary:active{transform:scale(.97);}
+  .hero .tips{
+    margin-top:22px;color:var(--ink-dim);font-size:12px;letter-spacing:2px;opacity:.7;
+  }
+
+  /* ========== 问卷 ========== */
+  .progress{
+    display:flex;align-items:center;gap:8px;margin:4px 2px 18px;
+    color:var(--gold-soft);font-size:12px;letter-spacing:2px;
+  }
+  .progress .bar{flex:1;height:3px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;}
+  .progress .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-soft),var(--gold));transition:width .4s;}
+  .q-title{
+    font-size:20px;letter-spacing:3px;color:#fff;font-weight:500;margin:18px 4px 6px;
+    font-family:"Noto Serif SC","STSong",serif;
+  }
+  .q-sub{color:var(--ink-dim);font-size:13px;letter-spacing:1px;margin:0 4px 22px;}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .opt{
+    position:relative;cursor:pointer;
+    background:var(--glass);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px 12px 16px;
+    text-align:center;
+    transition:all .25s;
+    backdrop-filter:blur(6px);
+  }
+  .opt:hover,.opt.sel{
+    border-color:var(--gold);
+    background:rgba(232,196,120,.08);
+    transform:translateY(-2px);
+    box-shadow:0 10px 24px rgba(0,0,0,.3),0 0 0 1px rgba(232,196,120,.25) inset;
+  }
+  .opt .emoji{font-size:30px;line-height:1;margin-bottom:10px;display:block;}
+  .opt .label{font-size:14px;letter-spacing:2px;color:var(--ink);}
+  .opt .desc{font-size:11px;color:var(--ink-dim);margin-top:4px;letter-spacing:1px;}
+  .opt.sel::after{
+    content:"";position:absolute;top:8px;right:8px;width:18px;height:18px;
+    background:radial-gradient(circle,var(--gold) 0 50%,transparent 52%);
+    border-radius:50%;
+  }
+  .nav-row{
+    display:flex;gap:10px;margin-top:26px;
+  }
+  .btn-ghost{
+    flex:1;padding:14px;border:1px solid var(--line);background:transparent;
+    color:var(--gold-soft);border-radius:999px;font-size:14px;letter-spacing:4px;
+    cursor:pointer;
+  }
+  .btn-ghost:disabled{opacity:.4;cursor:not-allowed;}
+  .btn-next{
+    flex:2;padding:14px;border:none;cursor:pointer;
+    background:linear-gradient(180deg,#fce7b0,var(--gold) 55%,var(--gold-deep));
+    color:#2a1a05;font-size:14px;letter-spacing:4px;font-weight:600;border-radius:999px;
+    box-shadow:0 6px 18px rgba(232,196,120,.35);
+  }
+  .btn-next:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;}
+
+  /* ========== 占卜动画 ========== */
+  .divining{text-align:center;padding:40px 10px;}
+  .divining .orb{width:280px;height:280px;}
+  .divining h2{
+    font-family:"Noto Serif SC",serif;font-size:22px;letter-spacing:6px;
+    color:var(--gold-soft);margin:20px 0 6px;
+  }
+  .divining p{color:var(--ink-dim);letter-spacing:2px;font-size:13px;min-height:1.4em;}
+
+  /* ========== 结果页 ========== */
+  .result-header{
+    text-align:center;padding:10px 4px 6px;
+  }
+  .result-header .date{color:var(--ink-dim);font-size:12px;letter-spacing:3px;}
+  .result-header h2{
+    font-family:"Noto Serif SC",serif;font-size:28px;letter-spacing:6px;margin:8px 0 4px;
+    background:linear-gradient(180deg,#fff7dd,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .result-header .tag{
+    display:inline-block;padding:4px 14px;border:1px solid var(--line);border-radius:999px;
+    font-size:12px;color:var(--gold-soft);letter-spacing:3px;margin-top:6px;
+  }
+  .summary-card{
+    margin:22px 0 18px;padding:22px 20px;border-radius:22px;
+    background:linear-gradient(160deg,rgba(232,196,120,.12),rgba(255,255,255,.02));
+    border:1px solid var(--line);
+    position:relative;overflow:hidden;
+  }
+  .summary-card::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(600px 200px at 80% -20%,rgba(232,196,120,.25),transparent 60%);
+    pointer-events:none;
+  }
+  .summary-card .quote{
+    font-family:"Noto Serif SC",serif;font-size:18px;line-height:1.9;
+    letter-spacing:2px;color:#fff;position:relative;
+  }
+  .summary-card .quote .mark{color:var(--gold);font-size:24px;margin-right:4px;}
+  .summary-card .interp{color:var(--ink-dim);font-size:13px;line-height:1.9;margin-top:12px;letter-spacing:1px;}
+
+  /* 四柱运势 */
+  .pillars{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:8px;
+  }
+  .pillar{
+    padding:16px 14px;border-radius:16px;
+    background:rgba(255,255,255,.03);border:1px solid var(--line);
+  }
+  .pillar .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+  .pillar .title{font-size:14px;color:var(--gold-soft);letter-spacing:3px;}
+  .pillar .score{font-family:"Noto Serif SC",serif;font-weight:600;color:var(--gold);font-size:16px;}
+  .pillar .meter{height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden;margin-bottom:10px;}
+  .pillar .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-soft),var(--gold));transition:width 1s ease;}
+  .pillar p{margin:0;font-size:12.5px;line-height:1.8;color:var(--ink-dim);}
+
+  /* 化解之道 */
+  .section-title{
+    display:flex;align-items:center;gap:10px;margin:26px 2px 14px;
+  }
+  .section-title .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);}
+  .section-title h3{font-size:16px;letter-spacing:4px;color:#fff;font-weight:500;margin:0;font-family:"Noto Serif SC",serif;}
+  .section-title .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
+  .remedies{display:flex;flex-direction:column;gap:10px;}
+  .remedy{
+    display:flex;gap:14px;padding:14px 14px;border-radius:14px;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  }
+  .remedy .ic{
+    flex:none;width:42px;height:42px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+    background:linear-gradient(160deg,rgba(232,196,120,.2),rgba(232,196,120,.04));
+    border:1px solid var(--line);
+  }
+  .remedy .body h4{margin:0 0 4px;font-size:14px;color:#fff;letter-spacing:2px;font-weight:500;}
+  .remedy .body p{margin:0;font-size:12.5px;line-height:1.8;color:var(--ink-dim);}
+
+  /* 幸运信息 */
+  .lucky{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px;
+  }
+  .lucky .item{
+    padding:14px 10px;border-radius:14px;text-align:center;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  }
+  .lucky .k{font-size:11px;color:var(--ink-dim);letter-spacing:2px;margin-bottom:6px;}
+  .lucky .v{font-family:"Noto Serif SC",serif;font-size:16px;color:var(--gold);letter-spacing:2px;}
+  .color-chip{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:middle;margin-right:4px;box-shadow:0 0 8px currentColor;}
+
+  /* 今日行动 */
+  .action-list{list-style:none;padding:0;margin:8px 0 0;}
+  .action-list li{
+    display:flex;align-items:flex-start;gap:10px;padding:10px 4px;
+    border-bottom:1px dashed rgba(255,255,255,.07);font-size:13.5px;color:var(--ink);letter-spacing:1px;line-height:1.7;
+  }
+  .action-list li:last-child{border:none;}
+  .action-list .num{
+    flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);
+    color:var(--gold);font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+
+  .footer-actions{display:flex;gap:10px;margin-top:28px;}
+  .footer-actions .btn-ghost,.footer-actions .btn-next{flex:1;}
+  .foot-note{
+    text-align:center;color:var(--ink-dim);opacity:.6;font-size:11px;
+    margin-top:28px;letter-spacing:2px;
+  }
+
+  /* ========== 最弱一项温婉提示条 ========== */
+  .pillar.weak{
+    position:relative;
+    border-color:rgba(232,196,120,.55);
+    background:linear-gradient(160deg,rgba(232,196,120,.14),rgba(255,255,255,.02));
+    box-shadow:0 0 24px rgba(232,196,120,.18) inset;
+  }
+  .pillar.weak::after{
+    content:"需悉心照拂";
+    position:absolute;top:-9px;right:12px;
+    font-size:11px;letter-spacing:2px;color:#2a1a05;
+    background:linear-gradient(180deg,#fce7b0,var(--gold));
+    padding:2px 10px;border-radius:999px;
+    box-shadow:0 4px 10px rgba(232,196,120,.35);
+  }
+
+  /* ========== 付费解锁卡片 ========== */
+  .unlock-card{
+    margin-top:16px;
+    position:relative;overflow:hidden;
+    border-radius:22px;padding:22px 20px 18px;
+    background:
+      radial-gradient(380px 180px at 100% 0%,rgba(232,196,120,.35),transparent 60%),
+      linear-gradient(160deg,#1a1550 0%,#2b1a5a 100%);
+    border:1px solid rgba(232,196,120,.5);
+    box-shadow:0 16px 40px rgba(0,0,0,.4),0 0 0 1px rgba(232,196,120,.15) inset;
+  }
+  .unlock-card::before{
+    content:"";position:absolute;top:-40px;right:-40px;width:160px;height:160px;
+    background:radial-gradient(circle,rgba(232,196,120,.35),transparent 60%);
+    filter:blur(10px);pointer-events:none;
+  }
+  .unlock-card .badge{
+    display:inline-block;padding:3px 10px;font-size:11px;letter-spacing:2px;
+    color:var(--gold-soft);border:1px solid rgba(232,196,120,.5);border-radius:999px;
+    margin-bottom:10px;
+  }
+  .unlock-card h4{
+    margin:0 0 6px;font-family:"Noto Serif SC",serif;
+    font-size:18px;letter-spacing:3px;color:#fff;font-weight:500;
+  }
+  .unlock-card .lead{
+    color:var(--ink-dim);font-size:13px;line-height:1.8;letter-spacing:1px;margin:0 0 14px;
+  }
+  .unlock-card ul{
+    list-style:none;padding:0;margin:0 0 16px;
+    display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;
+  }
+  .unlock-card ul li{
+    font-size:12.5px;color:var(--ink);letter-spacing:1px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .unlock-card ul li::before{
+    content:"◆";color:var(--gold);font-size:10px;
+  }
+  .unlock-cta{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 16px;border-radius:14px;cursor:pointer;border:none;width:100%;
+    background:linear-gradient(180deg,#fce7b0,var(--gold) 55%,var(--gold-deep));
+    color:#2a1a05;font-weight:600;
+    box-shadow:0 10px 24px rgba(232,196,120,.35),inset 0 1px 0 rgba(255,255,255,.5);
+    transition:transform .2s;
+  }
+  .unlock-cta:active{transform:scale(.98);}
+  .unlock-cta .price{
+    font-family:"Noto Serif SC",serif;font-size:22px;letter-spacing:1px;
+    display:flex;align-items:baseline;gap:2px;
+  }
+  .unlock-cta .price .unit{font-size:13px;}
+  .unlock-cta .price .old{
+    font-size:12px;opacity:.55;text-decoration:line-through;margin-left:8px;font-weight:400;
+  }
+  .unlock-cta .go{font-size:14px;letter-spacing:4px;display:flex;align-items:center;gap:6px;}
+  .unlock-cta .go::after{content:"→";}
+  .unlock-meta{
+    display:flex;flex-wrap:wrap;gap:10px 14px;
+    margin-top:12px;color:var(--ink-dim);font-size:11px;letter-spacing:1px;
+  }
+  .unlock-meta span{display:flex;align-items:center;gap:4px;}
+
+  /* ========== 支付弹层 ========== */
+  .modal{
+    position:fixed;inset:0;z-index:99;display:none;
+    background:rgba(5,6,20,.78);backdrop-filter:blur(8px);
+    align-items:flex-end;justify-content:center;
+  }
+  .modal.show{display:flex;animation:fadeIn .3s ease;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .sheet{
+    width:100%;max-width:480px;
+    background:linear-gradient(180deg,#11164a,#0a0d2e);
+    border-top:1px solid var(--line);
+    border-radius:24px 24px 0 0;
+    padding:22px 22px 28px;
+    animation:slideUp .35s cubic-bezier(.2,.9,.3,1);
+    position:relative;
+  }
+  @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+  .sheet .close{
+    position:absolute;top:14px;right:16px;width:30px;height:30px;border-radius:50%;
+    background:rgba(255,255,255,.06);color:var(--ink-dim);font-size:16px;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .sheet h3{
+    margin:0 0 4px;font-family:"Noto Serif SC",serif;font-weight:500;
+    color:#fff;font-size:18px;letter-spacing:3px;
+  }
+  .sheet .sub{color:var(--ink-dim);font-size:12.5px;letter-spacing:1px;margin-bottom:18px;}
+  .pay-amount{
+    display:flex;align-items:baseline;justify-content:center;
+    color:var(--gold);font-family:"Noto Serif SC",serif;
+    margin:10px 0 18px;
+  }
+  .pay-amount .sym{font-size:20px;margin-right:2px;}
+  .pay-amount .num{font-size:48px;font-weight:600;letter-spacing:2px;line-height:1;}
+  .pay-amount .tail{font-size:13px;color:var(--ink-dim);margin-left:10px;}
+  .pay-methods{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+  .pay-way{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 14px;border-radius:12px;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
+    cursor:pointer;
+  }
+  .pay-way.active{border-color:var(--gold);background:rgba(232,196,120,.08);}
+  .pay-way .icon{
+    flex:none;width:32px;height:32px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;font-weight:bold;
+  }
+  .pay-way.wx .icon{background:#07c160;}
+  .pay-way.ali .icon{background:#1677ff;}
+  .pay-way .name{flex:1;font-size:14px;color:#fff;letter-spacing:1px;}
+  .pay-way .radio{
+    width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .pay-way.active .radio{border-color:var(--gold);}
+  .pay-way.active .radio::after{
+    content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);
+  }
+  .pay-confirm{
+    width:100%;padding:16px;border:none;cursor:pointer;border-radius:999px;
+    background:linear-gradient(180deg,#fce7b0,var(--gold) 55%,var(--gold-deep));
+    color:#2a1a05;font-size:15px;letter-spacing:4px;font-weight:600;
+    box-shadow:0 10px 24px rgba(232,196,120,.35);
+  }
+  .pay-tip{
+    text-align:center;color:var(--ink-dim);opacity:.7;font-size:11px;
+    margin-top:12px;letter-spacing:1px;
+  }
+  /* 支付中 */
+  .paying{
+    text-align:center;padding:22px 0 6px;
+  }
+  .paying .loader{
+    width:64px;height:64px;margin:0 auto 14px;border-radius:50%;
+    border:2px solid rgba(232,196,120,.2);border-top-color:var(--gold);
+    animation:spin 1s linear infinite;
+  }
+  .paying .success{
+    width:70px;height:70px;margin:0 auto 14px;border-radius:50%;
+    background:linear-gradient(180deg,#fce7b0,var(--gold));
+    display:flex;align-items:center;justify-content:center;font-size:34px;color:#2a1a05;
+    animation:pop .5s ease;
+  }
+  @keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+
+  /* ========== 深度方案（解锁后） ========== */
+  .deep-wrap{margin-top:16px;}
+  .deep-card{
+    border-radius:18px;padding:18px 18px;margin-bottom:12px;
+    background:linear-gradient(160deg,rgba(232,196,120,.08),rgba(255,255,255,.02));
+    border:1px solid var(--line);
+  }
+  .deep-card h4{
+    display:flex;align-items:center;gap:8px;margin:0 0 10px;
+    font-family:"Noto Serif SC",serif;font-size:15px;color:var(--gold-soft);
+    letter-spacing:3px;font-weight:500;
+  }
+  .deep-card h4 .tag{
+    font-size:10px;padding:2px 8px;border-radius:999px;letter-spacing:1px;
+    color:#2a1a05;background:linear-gradient(180deg,#fce7b0,var(--gold));
+  }
+  /* 七日表 */
+  .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 10px;}
+  .week-grid .day{
+    padding:8px 2px;border-radius:10px;text-align:center;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.05);
+  }
+  .week-grid .day .d{font-size:11px;color:var(--gold-soft);letter-spacing:1px;}
+  .week-grid .day .ic{font-size:18px;margin:4px 0 2px;}
+  .week-grid .day .t{font-size:10px;color:var(--ink-dim);line-height:1.3;}
+  .week-list{list-style:none;padding:0;margin:6px 0 0;}
+  .week-list li{
+    display:flex;gap:10px;padding:10px 2px;
+    border-bottom:1px dashed rgba(255,255,255,.07);
+  }
+  .week-list li:last-child{border:none;}
+  .week-list .wd{
+    flex:none;width:56px;font-family:"Noto Serif SC",serif;color:var(--gold);font-size:13px;letter-spacing:2px;
+  }
+  .week-list .wc{font-size:13px;color:var(--ink);line-height:1.75;letter-spacing:1px;}
+  /* 开运物 */
+  .charms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;}
+  .charm{
+    padding:12px 12px;border-radius:14px;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  }
+  .charm .ic{font-size:26px;margin-bottom:6px;}
+  .charm .n{font-size:13px;color:#fff;letter-spacing:2px;margin-bottom:4px;}
+  .charm .d{font-size:11.5px;color:var(--ink-dim);line-height:1.7;}
+  /* 方位仪轨 */
+  .ritual-list{list-style:none;padding:0;margin:0;}
+  .ritual-list li{
+    display:flex;gap:10px;padding:8px 2px;
+    border-bottom:1px dashed rgba(255,255,255,.07);
+    font-size:13px;color:var(--ink);line-height:1.75;
+  }
+  .ritual-list li:last-child{border:none;}
+  .ritual-list .k{
+    flex:none;width:60px;color:var(--gold-soft);letter-spacing:2px;font-size:12px;
+  }
+  /* 心咒 */
+  .chant{
+    text-align:center;padding:18px 14px;border-radius:14px;
+    background:radial-gradient(300px 120px at 50% 0%,rgba(232,196,120,.2),transparent 60%),rgba(255,255,255,.03);
+    border:1px solid var(--line);
+  }
+  .chant .title{color:var(--gold-soft);font-size:12px;letter-spacing:3px;margin-bottom:10px;}
+  .chant .text{
+    font-family:"Noto Serif SC",serif;font-size:18px;letter-spacing:4px;
+    color:#fff;line-height:1.9;
+    background:linear-gradient(180deg,#fff7dd,var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .chant .hint{font-size:11px;color:var(--ink-dim);margin-top:10px;letter-spacing:1px;}
+
+  .unlocked-stamp{
+    position:absolute;top:14px;right:14px;
+    font-size:11px;color:var(--gold);letter-spacing:2px;
+    padding:3px 10px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(232,196,120,.08);
+  }
+</style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <div class="app">
+    <div class="brand">
+      <div class="seal">吉</div>
+      <div class="name">吉 光 运 程</div>
+    </div>
+    <div class="hr-gold"></div>
+
+    <!-- 首页 -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <div class="orb" aria-hidden="true">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <radialGradient id="g1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffe8b0" stop-opacity="1"/>
+                <stop offset="60%" stop-color="#e8c478" stop-opacity=".6"/>
+                <stop offset="100%" stop-color="#e8c478" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f5dfa8"/>
+                <stop offset="100%" stop-color="#b88a3a"/>
+              </linearGradient>
+            </defs>
+            <!-- 光晕 -->
+            <circle cx="100" cy="100" r="95" fill="url(#g1)" opacity=".35"/>
+            <!-- 外环八卦刻度 -->
+            <g class="ring-outer" fill="none" stroke="url(#g2)" stroke-width="1">
+              <circle cx="100" cy="100" r="88"/>
+              <circle cx="100" cy="100" r="80" stroke-dasharray="2 6" opacity=".7"/>
+              <g stroke-width="1.2" opacity=".9">
+                <line x1="100" y1="10" x2="100" y2="22"/>
+                <line x1="100" y1="178" x2="100" y2="190"/>
+                <line x1="10" y1="100" x2="22" y2="100"/>
+                <line x1="178" y1="100" x2="190" y2="100"/>
+                <line x1="35" y1="35" x2="44" y2="44"/>
+                <line x1="156" y1="35" x2="165" y2="44"/>
+                <line x1="35" y1="165" x2="44" y2="156"/>
+                <line x1="156" y1="165" x2="165" y2="156"/>
+              </g>
+            </g>
+            <!-- 内环星轨 -->
+            <g class="ring-inner" fill="none" stroke="#f5dfa8" stroke-width="0.8" opacity=".85">
+              <circle cx="100" cy="100" r="62" stroke-dasharray="1 4"/>
+              <circle cx="100" cy="100" r="52"/>
+              <g fill="#f5dfa8">
+                <circle cx="100" cy="38" r="1.8"/>
+                <circle cx="162" cy="100" r="1.4"/>
+                <circle cx="100" cy="162" r="1.8"/>
+                <circle cx="38" cy="100" r="1.4"/>
+                <circle cx="145" cy="55" r="1"/>
+                <circle cx="55" cy="145" r="1"/>
+              </g>
+            </g>
+            <!-- 太极核心 -->
+            <g class="core">
+              <circle cx="100" cy="100" r="32" fill="url(#g1)"/>
+              <path d="M100 70 A30 30 0 0 1 100 130 A15 15 0 0 0 100 100 A15 15 0 0 1 100 70 Z" fill="#0b1030"/>
+              <circle cx="100" cy="85" r="4" fill="#0b1030"/>
+              <circle cx="100" cy="115" r="4" fill="#f5dfa8"/>
+            </g>
+          </svg>
+        </div>
+        <h1>吉 光 日 签</h1>
+        <div class="sub">D A I L Y &nbsp; M I N D F U L &nbsp; N O T E</div>
+        <p class="mantra">
+          天地有大美，人心存善念。<br/>
+          每一个起心动念，都是温柔的起点。
+        </p>
+        <button class="btn-primary" onclick="go('q',0)">开 启 今 日 心 签</button>
+        <div class="tips">· 观心 · 明意 · 行善 ·</div>
+      </div>
+    </section>
+
+    <!-- 问卷页面 -->
+    <section class="view" id="view-q">
+      <div class="progress">
+        <span id="qIdx">1 / 4</span>
+        <div class="bar"><i id="qBar" style="width:25%"></i></div>
+      </div>
+      <div class="q-title" id="qTitle">此刻，你的心像哪一种风景？</div>
+      <div class="q-sub" id="qSub">跟随直觉选择，答案由心而生</div>
+      <div class="options" id="qOptions"></div>
+      <div class="nav-row">
+        <button class="btn-ghost" id="btnPrev" onclick="prevQ()">上 一 步</button>
+        <button class="btn-next" id="btnNext" onclick="nextQ()" disabled>下 一 步</button>
+      </div>
+    </section>
+
+    <!-- 占卜过渡 -->
+    <section class="view" id="view-divining">
+      <div class="divining">
+        <div class="orb">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <radialGradient id="g3" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff4cf" stop-opacity="1"/>
+                <stop offset="100%" stop-color="#e8c478" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="95" fill="url(#g3)" opacity=".6"/>
+            <g class="ring-outer" fill="none" stroke="#e8c478" stroke-width="1">
+              <circle cx="100" cy="100" r="85"/>
+              <circle cx="100" cy="100" r="70" stroke-dasharray="3 4" opacity=".6"/>
+            </g>
+            <g class="ring-inner" fill="none" stroke="#f5dfa8" stroke-width="0.8" opacity=".9">
+              <circle cx="100" cy="100" r="50" stroke-dasharray="1 5"/>
+            </g>
+            <g class="core">
+              <circle cx="100" cy="100" r="18" fill="#fff4cf"/>
+              <circle cx="100" cy="100" r="10" fill="#e8c478"/>
+            </g>
+          </svg>
+        </div>
+        <h2>心 光 流 转 中</h2>
+        <p id="diviningText">正在聆听你的心声…</p>
+      </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section class="view" id="view-result">
+      <div class="result-header">
+        <div class="date" id="rDate">—</div>
+        <h2 id="rTitle">光明临身</h2>
+        <div class="tag" id="rTag">· 今日心签 ·</div>
+      </div>
+
+      <div class="summary-card">
+        <div class="quote"><span class="mark">「</span><span id="rQuote">—</span><span class="mark">」</span></div>
+        <div class="interp" id="rInterp">—</div>
+      </div>
+
+      <div class="section-title">
+        <span class="dot"></span><h3>四 向 心 境</h3><span class="line"></span>
+      </div>
+      <div class="pillars" id="rPillars"></div>
+
+      <div class="section-title">
+        <span class="dot"></span><h3>化 解 之 道</h3><span class="line"></span>
+      </div>
+      <div class="remedies" id="rRemedies"></div>
+
+      <!-- 付费解锁卡片（未解锁时显示） -->
+      <div id="unlockBox"></div>
+
+      <!-- 深度方案（解锁后显示） -->
+      <div id="deepBox" class="deep-wrap" style="display:none"></div>
+
+      <div class="section-title">
+        <span class="dot"></span><h3>今 日 吉 引</h3><span class="line"></span>
+      </div>
+      <div class="lucky" id="rLucky"></div>
+
+      <div class="section-title">
+        <span class="dot"></span><h3>今 日 三 件 事</h3><span class="line"></span>
+      </div>
+      <ol class="action-list" id="rActions"></ol>
+
+      <div class="footer-actions">
+        <button class="btn-ghost" onclick="share()">分 享 福 气</button>
+        <button class="btn-next" onclick="restart()">再 签 一 次</button>
+      </div>
+
+      <div class="foot-note">吉光日签 · 愿你所行皆坦途，所愿皆成真</div>
+    </section>
+  </div>
+
+  <!-- 支付弹层 -->
+  <div class="modal" id="payModal" onclick="closePay(event)">
+    <div class="sheet" onclick="event.stopPropagation()">
+      <div class="close" onclick="closePay()">✕</div>
+      <div id="payStep1">
+        <h3>解 锁 七 日 心 灵 指 引</h3>
+        <div class="sub">一次支付，永久查阅本次心签的深度自省方案</div>
+        <div class="pay-amount">
+          <span class="sym">¥</span><span class="num">6.6</span>
+          <span class="tail">一次性 · 含 7 日行动表</span>
+        </div>
+        <div class="pay-methods">
+          <div class="pay-way wx active" data-way="wx" onclick="selectWay(this)">
+            <div class="icon">💬</div>
+            <div class="name">微信支付</div>
+            <div class="radio"></div>
+          </div>
+          <div class="pay-way ali" data-way="ali" onclick="selectWay(this)">
+            <div class="icon">支</div>
+            <div class="name">支付宝</div>
+            <div class="radio"></div>
+          </div>
+        </div>
+        <button class="pay-confirm" onclick="doPay()">确 认 支 付 ¥6.6</button>
+        <div class="pay-tip">· 支付即视为同意《服务说明》，本服务仅作生活参考 ·</div>
+      </div>
+      <div id="payStep2" style="display:none">
+        <div class="paying">
+          <div class="loader"></div>
+          <h3 style="letter-spacing:4px">正 在 支 付</h3>
+          <div class="sub" style="margin-top:6px">请稍候，星盘正在为您开启深层指引…</div>
+        </div>
+      </div>
+      <div id="payStep3" style="display:none">
+        <div class="paying">
+          <div class="success">✓</div>
+          <h3 style="letter-spacing:4px;color:var(--gold-soft)">开 启 成 功</h3>
+          <div class="sub" style="margin-top:6px">七日心灵指引已为您展开，愿您所愿皆成</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ================= 星空背景 ================= */
+(function makeStars(){
+  const box=document.getElementById('stars');
+  const n=60;
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span');
+    const size=Math.random()*2+1;
+    s.style.width=size+'px';s.style.height=size+'px';
+    s.style.left=Math.random()*100+'%';
+    s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*3)+'s';
+    s.style.animationDuration=(2+Math.random()*3)+'s';
+    s.style.opacity=(.3+Math.random()*.6).toFixed(2);
+    box.appendChild(s);
+  }
+})();
+
+/* ================= 题库 ================= */
+const QUESTIONS = [
+  {
+    title:"此刻，你的心像哪一种风景？",
+    sub:"跟随直觉选择，答案由心而生",
+    key:"mood",
+    options:[
+      {v:"mountain", emoji:"🏔️", label:"静山",  desc:"沉稳而略感压力"},
+      {v:"river",    emoji:"🌊", label:"长河",  desc:"奔涌中带着不安"},
+      {v:"meadow",   emoji:"🌿", label:"春野",  desc:"轻盈又充满期待"},
+      {v:"flame",    emoji:"🔥", label:"篝火",  desc:"炽热且想要突破"}
+    ]
+  },
+  {
+    title:"哪一种颜色，最想靠近？",
+    sub:"颜色是心的温度，它会告诉你缺什么",
+    key:"color",
+    options:[
+      {v:"red",   emoji:"🔴", label:"朱砂红", desc:"行动 · 勇气"},
+      {v:"gold",  emoji:"🟡", label:"鎏金黄", desc:"光耀 · 丰盛"},
+      {v:"green", emoji:"🟢", label:"松柏绿", desc:"生长 · 安稳"},
+      {v:"blue",  emoji:"🔵", label:"深海蓝", desc:"智慧 · 沉静"},
+      {v:"purple",emoji:"🟣", label:"紫云紫", desc:"灵感 · 贵人"},
+      {v:"white", emoji:"⚪", label:"月光白", desc:"清净 · 重启"}
+    ]
+  },
+  {
+    title:"此刻最需要被照亮的一面？",
+    sub:"选一个最想改善的方向，星盘便会为它点灯",
+    key:"focus",
+    options:[
+      {v:"career", emoji:"💼", label:"事业", desc:"工作 · 发展"},
+      {v:"love",   emoji:"💗", label:"情感", desc:"缘分 · 关系"},
+      {v:"wealth", emoji:"💰", label:"财运", desc:"财富 · 机会"},
+      {v:"health", emoji:"🌱", label:"身心", desc:"健康 · 状态"}
+    ]
+  },
+  {
+    title:"心中默念一个 1–9 之间的数字",
+    sub:"它将成为你今日的本命数",
+    key:"num",
+    options:[
+      {v:1,emoji:"壹",label:"1"},{v:2,emoji:"贰",label:"2"},{v:3,emoji:"叁",label:"3"},
+      {v:4,emoji:"肆",label:"4"},{v:5,emoji:"伍",label:"5"},{v:6,emoji:"陆",label:"6"},
+      {v:7,emoji:"柒",label:"7"},{v:8,emoji:"捌",label:"8"},{v:9,emoji:"玖",label:"9"}
+    ]
+  }
+];
+
+/* ================= 内容素材库 ================= */
+// 基础卦象标题（根据综合分数挑选，全部偏正向）
+const TITLES = [
+  "初阳乍现","云开见月","风雨后虹","紫气东来","吉星高照","金玉满堂","泰然自得","春回大地","光明临身"
+];
+
+// 对应的"卦辞"（偏诗意，开局一句话）
+const QUOTES = {
+  mountain:"山不语而自高，心沉处，福自长。",
+  river:  "川流不息而后入海，你走得比以为的更远。",
+  meadow: "万物在春野里生根，愿望也正在悄悄发芽。",
+  flame:  "一盏灯可引万家灯，你的光值得被点燃。"
+};
+
+// 心情基调解读
+const MOOD_INTERP = {
+  mountain:"此刻你内心稳重，却也扛得略紧。宇宙看到了你的坚持，会在这一周送来一位懂你的人，给你一次被看见的机会。",
+  river:  "你的思绪如水奔流，看似焦虑，其实是灵感在翻腾。顺势而为，抓住一个闪过的念头去行动，它便会通向好事。",
+  meadow: "你正处在舒展、向上的状态。保持现在的开放，贵人与机会会像风一样被你吸引而来。",
+  flame:  "你的心里燃着火，这是破局之相。把能量花在最想完成的那件小事上，它会成为本周最亮的里程碑。"
+};
+
+// 颜色属性
+const COLOR_META = {
+  red:   {cn:"朱砂红", css:"#c8433a", virtue:"行动力", boost:"行动、决断、破局"},
+  gold:  {cn:"鎏金黄", css:"#e8c478", virtue:"丰盛感", boost:"机会、财富、人脉"},
+  green: {cn:"松柏绿", css:"#4ea672", virtue:"生长力", boost:"安稳、健康、长远"},
+  blue:  {cn:"深海蓝", css:"#5a8bd0", virtue:"智慧力", boost:"思考、沟通、计划"},
+  purple:{cn:"紫云紫", css:"#9a7ac2", virtue:"灵感力", boost:"创造、贵人、好运"},
+  white: {cn:"月光白", css:"#e8e4d6", virtue:"净化力", boost:"重启、清理、放下"}
+};
+
+// 四向运势 —— 永远是"机会 + 化解建议"结构，不说坏话
+const PILLAR_POOL = {
+  career:[
+    {p:"有一件积压已久的工作正迎来转机，先主动迈出一小步，主动权会回到你手上。"},
+    {p:"今日与上级/合作方沟通较顺，清晰表达你的价值，会得到超预期回应。"},
+    {p:"适合复盘而不是冒进，整理过往的成果，机会会从旧事物里长出新枝。"},
+    {p:"创意思路活跃，记下此刻闪过的想法，它们之中藏着下一次突破。"}
+  ],
+  love:[
+    {p:"关系中的小摩擦是化解旧结的机会，一句温柔的先开口，会让亲近感倍增。"},
+    {p:"有缘之人正在靠近，保持真实的自己，不必急于证明，缘分自会显形。"},
+    {p:"对伴侣/家人多一次耐心聆听，今日你说的话比平时更具治愈力。"},
+    {p:"如独处，宜善待自己，给自己一份小礼物，爱的能量会回流到你身上。"}
+  ],
+  wealth:[
+    {p:"今日有小额「接福」之兆，留意来自旧人或旧渠道的消息。"},
+    {p:"适合规划而不宜冲动消费，写下三个月的小目标，财路会更清晰。"},
+    {p:"他人请你帮忙的事里，藏着回报，用心完成便是种福。"},
+    {p:"避免熬夜、过劳，保持精力就是保持财气；身心饱满时机会才看得见。"}
+  ],
+  health:[
+    {p:"身体发出温柔提醒：多喝温水、早睡十分钟，它会用更好的状态回报你。"},
+    {p:"今日宜动不宜坐，一次 15 分钟的散步就能打开淤滞的气机。"},
+    {p:"情绪略有起伏是自然的，给自己一段独处时间，能量会重新归位。"},
+    {p:"适合清淡饮食，多一口蔬果，身体的明亮度立刻提升。"}
+  ]
+};
+
+// 化解之道：基于 focus + 心情 + 颜色，组合出"化险为夷"的行动
+const REMEDIES = {
+  career:[
+    {ic:"📝", t:"一件小事先闭环", d:"挑一件你今天能在 30 分钟内完成的小任务，先把它做完。这个「完成」的能量，会推动后面更大的事情自然落地。"},
+    {ic:"🤝", t:"主动开一扇窗", d:"给你近期想合作、却没主动联系的人发一句关心。贵人常常藏在「差一句话」的那个人里。"},
+    {ic:"📓", t:"写下三个「我可以」", d:"今晚睡前，写三句「我可以……」。语言即咒语，正向自述会重塑明日的气场。"}
+  ],
+  love:[
+    {ic:"💌", t:"先说那句「谢谢」", d:"无论是谁，今天找一位你想感谢的人，认真说「谢谢」。这是最快化解旧结的话。"},
+    {ic:"🌹", t:"为自己添一点仪式", d:"戴一件你最喜欢的小饰品，或摆一枝花在桌上。爱先从「被自己珍视」开始流动。"},
+    {ic:"🕯️", t:"静心三分钟", d:"睡前深呼吸 3 分钟，心里默念「我值得被好好对待」。宇宙会循这句话为你布置相遇。"}
+  ],
+  wealth:[
+    {ic:"🪙", t:"收纳钱包/账户", d:"整理钱包、清理一笔小额订阅，让「钱的家」干净有序。财神爱到整洁之处。"},
+    {ic:"🎯", t:"写下本月一个小目标", d:"把一个模糊的赚钱想法，写成一条具体到「下周做什么」的动作。清晰即是招财。"},
+    {ic:"🎁", t:"给出小小的善意", d:"请同事一杯咖啡、给家人带份点心。「舍」是「得」的开关，今日格外灵验。"}
+  ],
+  health:[
+    {ic:"💧", t:"三杯温水", d:"今天多喝三杯温水，身体的流动性打开，情绪也会跟着清亮。"},
+    {ic:"🚶", t:"一次 15 分钟散步", d:"日落前后最佳。让双脚落在地上，被地气托住，焦虑会自然消散一半。"},
+    {ic:"🌙", t:"早睡十分钟", d:"比平时早关屏十分钟，给身体一个被珍惜的信号，明日你会惊讶地感到轻盈。"}
+  ]
+};
+
+// 通用加持（第四条建议，按心情给）
+const MOOD_REMEDY = {
+  mountain:{ic:"⛰️", t:"把肩膀松下来", d:"现在就把双肩往后转三圈。你已经扛得够多了，允许自己暂时放下一件小事，空间出来了，好运才进得来。"},
+  river:  {ic:"🌊", t:"把想法写出来", d:"把盘旋的念头一条条写在纸上，写到停为止。你会发现真正重要的只有 1–2 件，抓住它，其余的顺其自然。"},
+  meadow: {ic:"🌸", t:"对镜微笑一次", d:"照一下镜子，对自己笑一下说：「今天也是被宠爱的一天。」这个动作会把你的好状态锁定一整天。"},
+  flame:  {ic:"🔥", t:"给能量一个出口", d:"把旺盛的能量导向一件你真正在乎的事，别分散给琐事。今日专注即法宝，完成一件就是大吉。"}
+};
+
+// 幸运信息库
+const LUCKY_HOUR = ["卯时 5-7 点","辰时 7-9 点","巳时 9-11 点","午时 11-13 点","未时 13-15 点","申时 15-17 点","酉时 17-19 点","戌时 19-21 点"];
+const LUCKY_DIR  = ["正东","东南","正南","西南","正西","西北","正北","东北"];
+const MANTRAS = [
+  "我值得最好的发生。",
+  "我平安、喜悦、丰盛。",
+  "一切都在为我而来。",
+  "我稳稳地走在自己的路上。",
+  "我被宇宙温柔地托着。",
+  "今日我所遇，皆是光亮。"
+];
+
+// 结尾 3 件小事
+const ACTION_POOL = [
+  "清晨起床后，深呼吸三次，对自己说一句：今天我会遇到好事。",
+  "给一位久未联系的人发一句问候，这会带来一次意外的温暖回馈。",
+  "出门前，穿戴一件你今日的幸运色系单品。",
+  "午后喝一杯温水或茶，给身体一个「被照顾」的信号。",
+  "睡前写下今天三件让你心里一亮的小事，越具体越好。",
+  "避免在情绪不稳时做重大决定，把它推迟 24 小时，你会感谢自己。",
+  "遇到不顺时，对自己说一句：「它在帮我避开更大的弯路」，然后继续前行。",
+  "给家人或宠物一个拥抱/抚摸，爱的流动是最强的护身符。",
+  "整理桌面或一只抽屉，空间一清爽，好机会就找得到你。",
+  "对今天遇见的陌生人真诚地说一声「谢谢」，这是今日最轻的开运咒。"
+];
+
+/* ================= 最弱项温婉提示 ================= */
+// 永不说"差""凶""不利"，只说"需照拂""气机略薄""宜主动迎福"
+const WEAK_HINT = {
+  career:[
+    "此方向近日气机略薄，宜主动梳理事务、把节奏放慢一拍，阻碍会自然松动。",
+    "工作上的一件事，需要你多给它一点耐心与温度，稳住节奏便能转圜。",
+    "近日宜守成、不宜进取，把已有的事做扎实，新机会会从稳里生出。"
+  ],
+  love:[
+    "情感之处需多一份柔软与聆听，一句主动的暖话，便可化解近日的微妙。",
+    "此处气场略需滋养，记得先照顾好自己的情绪，关系便会自然回温。",
+    "与人相处宜少一分较真、多一分包容，温和会是最好的解法。"
+  ],
+  wealth:[
+    "财气此时需细水长流，宜规划、宜守成，不宜冲动；积小成大便是正路。",
+    "近日财路需主动经营，一次小小的整理或请教，都会让财运回流。",
+    "此方向宜舍一分、得三分，适度付出、乐于分享，福气自来。"
+  ],
+  health:[
+    "身心近日需多一份呵护，早睡十分钟、多喝温水，就是最好的加持。",
+    "此处气息略需调养，宜放慢节奏、与自然多一点连接，状态自会饱满。",
+    "给身体一次完整的休息，它会以加倍的活力回报你。"
+  ]
+};
+
+/* ================= 深度化解方案数据 ================= */
+// 7 日化解行动（按 focus 给）
+const DEEP_PLAN = {
+  career:{
+    intro:"七日之内，从「梳理」到「开新」，让事业气场一点点亮起来。",
+    days:[
+      {wd:"第一日",ic:"🧹",t:"梳 · 清",c:"把案头与电脑桌面彻底整理一次。外在的清爽会立即让思绪归位。"},
+      {wd:"第二日",ic:"📋",t:"列 · 愿",c:"写下本月想完成的 3 件事，用肯定句，如「我将顺利完成……」。"},
+      {wd:"第三日",ic:"🤝",t:"联 · 贵",c:"主动联系一位你敬重的人，问一句近况。贵人从「被你记得」开始。"},
+      {wd:"第四日",ic:"💡",t:"修 · 技",c:"花 30 分钟学一项与工作相关的新技能，哪怕只是一节短视频。"},
+      {wd:"第五日",ic:"🎯",t:"做 · 小",c:"挑一件拖延最久的小事，把它干脆做完。这是本周最大的转运点。"},
+      {wd:"第六日",ic:"🌤️",t:"放 · 空",c:"给自己半天不碰工作的时间，散步、发呆、晒太阳，让能量回灌。"},
+      {wd:"第七日",ic:"🏮",t:"启 · 新",c:"提出一个新想法或新方案，大胆开口。光明从你主动开口那一刻亮起。"}
+    ]
+  },
+  love:{
+    intro:"七日柔情修复法，让关系回温、让缘分显形。",
+    days:[
+      {wd:"第一日",ic:"🌸",t:"悦 · 己",c:"为自己做一件小小的仪式：泡澡、插花、吃一顿精致早餐。"},
+      {wd:"第二日",ic:"💌",t:"说 · 谢",c:"给家人/伴侣/朋友发一句真诚的感谢，越具体越好。"},
+      {wd:"第三日",ic:"👂",t:"听 · 懂",c:"今日不急着回应，先多听对方 5 分钟，听到背后没说出的情绪。"},
+      {wd:"第四日",ic:"🍵",t:"聚 · 约",c:"约一位老朋友喝杯茶，不谈烦心事，只聊开心事。"},
+      {wd:"第五日",ic:"🌹",t:"予 · 暖",c:"为在意的人准备一份小惊喜，不用贵，用心即可。"},
+      {wd:"第六日",ic:"🕯️",t:"和 · 解",c:"心里默念一位让你介意的人名字，然后说：「我放下了。」"},
+      {wd:"第七日",ic:"💞",t:"开 · 心",c:"穿上你最自信的那一件衣服，带着笑容出门。缘分看得见光。"}
+    ]
+  },
+  wealth:{
+    intro:"七日理财聚气法，让财路通畅、福气回流。",
+    days:[
+      {wd:"第一日",ic:"👜",t:"整 · 包",c:"整理钱包与银行卡，把过期小票、旧票据全部清出，给钱一个好家。"},
+      {wd:"第二日",ic:"📒",t:"记 · 账",c:"开始记账，哪怕只是 7 天。清晰即是招财的第一步。"},
+      {wd:"第三日",ic:"✂️",t:"断 · 耗",c:"砍掉一笔你不再用的订阅或冲动消费，节流就是开源。"},
+      {wd:"第四日",ic:"🌱",t:"种 · 愿",c:"写下一个 3 个月想达到的财务小目标，贴在能看见的地方。"},
+      {wd:"第五日",ic:"🎁",t:"舍 · 福",c:"小小地施予：请一顿小饭、捐一次善款。舍出的是「得」的开关。"},
+      {wd:"第六日",ic:"📚",t:"学 · 财",c:"读一篇理财好文或听一段相关播客，给脑子「涨见识」。"},
+      {wd:"第七日",ic:"✨",t:"谢 · 盛",c:"对着镜子说三遍：「我平安、我丰盛、我被宇宙支持。」"}
+    ]
+  },
+  health:{
+    intro:"七日养气调心法，让身心归位、能量饱满。",
+    days:[
+      {wd:"第一日",ic:"💤",t:"早 · 眠",c:"比平时早睡 30 分钟。这是最简单也最有效的转运行动。"},
+      {wd:"第二日",ic:"💧",t:"温 · 水",c:"每天喝足 1500ml 温水，少喝冰饮。身体的流通决定能量的流通。"},
+      {wd:"第三日",ic:"🚶",t:"行 · 走",c:"日落时散步 20 分钟，让脚底接地气，浊气被自然吸走。"},
+      {wd:"第四日",ic:"🥗",t:"清 · 食",c:"今日饮食清淡，多蔬果、少重口味。身体的明亮度立即提升。"},
+      {wd:"第五日",ic:"🧘",t:"静 · 坐",c:"每天 5 分钟闭眼静坐，什么都不做，只感受呼吸。"},
+      {wd:"第六日",ic:"🌿",t:"近 · 绿",c:"去公园或亲近植物半小时，能量被自然重启。"},
+      {wd:"第七日",ic:"🌞",t:"晒 · 阳",c:"清晨阳光下站立 10 分钟，闭眼感受光。这是最古老的充能法。"}
+    ]
+  }
+};
+
+// 开运物（按 focus 给）
+const CHARMS = {
+  career:[
+    {ic:"🖋️",n:"旺事业笔",d:"工作时使用一支新笔，寓意「开新气象」；随身放一张自写的目标小卡。"},
+    {ic:"🪙",n:"贵人铜钱",d:"钱包内放一枚干净的铜钱（或五帝钱），增贵人助力之气。"}
+  ],
+  love:[
+    {ic:"🌹",n:"粉晶桃花",d:"枕边或随身放一小块粉水晶，主柔情与桃花。"},
+    {ic:"🕯️",n:"玫瑰熏香",d:"晚间点一柱玫瑰味香薰或蜡烛，净化场域，吸引温暖的人。"}
+  ],
+  wealth:[
+    {ic:"🍀",n:"聚宝绿萝",d:"在家或工位角落摆一盆常青小植物，主生生不息之财。"},
+    {ic:"💰",n:"招财小碗",d:"入户或床头柜放一只空小碗，内置 9 枚硬币，象征「钱有所归」。"}
+  ],
+  health:[
+    {ic:"🌿",n:"艾草小包",d:"衣橱或枕头边放一个艾草香包，安神、驱浊。"},
+    {ic:"🧂",n:"净心盐水",d:"卧室床下放一小碗粗盐水，每周一换，吸走疲惫之气。"}
+  ]
+};
+
+// 方位仪轨（通用 + 按 focus 微调）
+const RITUAL_BASE = {
+  career:{pos:"正东 / 东南",time:"卯时（5-7 点）或辰时（7-9 点）",act:"面朝吉位深呼吸三次，默念「我将顺利，贵人相助」。"},
+  love:  {pos:"正南 / 西南",time:"巳时（9-11 点）或戌时（19-21 点）",act:"面朝吉位将手放胸口，默念「我值得被好好爱着」。"},
+  wealth:{pos:"东南 / 正北",time:"辰时（7-9 点）或申时（15-17 点）",act:"面朝吉位双手合十三次，默念「财源通达，福气回流」。"},
+  health:{pos:"正东 / 正南",time:"卯时（5-7 点）或午时（11-13 点）",act:"面朝吉位伸展身体三次，默念「身心安康，气息饱满」。"}
+};
+
+// 深度心咒
+const DEEP_CHANT = {
+  career:"我所做之事，皆受光照；我所遇之人，皆为良缘。",
+  love:  "我被温柔地爱着，也温柔地爱着世界。",
+  wealth:"我与丰盛同行，财富在爱里流向我。",
+  health:"我的身体充满光，每一次呼吸都在疗愈我。"
+};
+
+/* ================= 状态管理 ================= */
+const state = {
+  step:0,     // 当前题目 index
+  answers:{}  // {mood:'', color:'', focus:'', num:0}
+};
+
+/* ================= 路由 / 视图切换 ================= */
+function show(viewId){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById(viewId).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function go(view, step=0){
+  if(view==='q'){
+    state.step = step;
+    renderQ();
+    show('view-q');
+  } else if(view==='home'){
+    show('view-home');
+  }
+}
+
+/* ================= 渲染题目 ================= */
+function renderQ(){
+  const q = QUESTIONS[state.step];
+  document.getElementById('qTitle').textContent = q.title;
+  document.getElementById('qSub').textContent = q.sub;
+  document.getElementById('qIdx').textContent = `${state.step+1} / ${QUESTIONS.length}`;
+  document.getElementById('qBar').style.width = ((state.step+1)/QUESTIONS.length*100)+'%';
+
+  const box = document.getElementById('qOptions');
+  box.innerHTML='';
+  // 第 4 题：3 列排布
+  if(q.key==='num'){
+    box.style.gridTemplateColumns='repeat(3,1fr)';
+  } else if(q.key==='color'){
+    box.style.gridTemplateColumns='repeat(3,1fr)';
+  } else {
+    box.style.gridTemplateColumns='1fr 1fr';
+  }
+  q.options.forEach(opt=>{
+    const el = document.createElement('div');
+    el.className='opt';
+    el.innerHTML = `
+      <span class="emoji">${opt.emoji}</span>
+      <div class="label">${opt.label}</div>
+      ${opt.desc?`<div class="desc">${opt.desc}</div>`:''}
+    `;
+    if(state.answers[q.key] !== undefined && state.answers[q.key]===opt.v) el.classList.add('sel');
+    el.onclick=()=>{
+      box.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+      el.classList.add('sel');
+      state.answers[q.key]=opt.v;
+      document.getElementById('btnNext').disabled=false;
+    };
+    box.appendChild(el);
+  });
+
+  document.getElementById('btnPrev').disabled = state.step===0;
+  document.getElementById('btnNext').disabled = state.answers[q.key]===undefined;
+  document.getElementById('btnNext').textContent = state.step===QUESTIONS.length-1 ? '揭 晓 运 势' : '下 一 步';
+}
+
+function prevQ(){
+  if(state.step>0){ state.step--; renderQ(); }
+}
+function nextQ(){
+  if(state.step < QUESTIONS.length-1){
+    state.step++; renderQ();
+  } else {
+    startDivining();
+  }
+}
+
+/* ================= 占卜过渡 ================= */
+function startDivining(){
+  show('view-divining');
+  const texts = [
+    "正在聆听你的心声…",
+    "星辰与你此刻共鸣…",
+    "紫气东来，光亮渐显…",
+    "心签已就，缓缓为你展开…"
+  ];
+  const el = document.getElementById('diviningText');
+  let i=0;
+  el.textContent = texts[0];
+  const t = setInterval(()=>{
+    i++;
+    if(i<texts.length){ el.textContent = texts[i]; }
+    else{ clearInterval(t); computeResult(); show('view-result'); }
+  }, 900);
+}
+
+/* ================= 结果计算 ================= */
+// 稳定哈希（同样选择得同样结果）
+function hash(str){
+  let h=0;for(let i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))>>>0;}
+  return h;
+}
+function pick(arr,seed){ return arr[seed%arr.length]; }
+
+function computeResult(){
+  const a = state.answers;
+  const seed = hash(JSON.stringify(a) + new Date().toDateString());
+
+  // 基础分数（72–96，偏高，避免"坏运势"印象）
+  function scoreFor(key, base){
+    const s = ((seed>>key.length) % 18) + base; // 不低于 base
+    return Math.min(98, s);
+  }
+  const scores = {
+    career: scoreFor('c', 78),
+    love:   scoreFor('l', 80),
+    wealth: scoreFor('w', 76),
+    health: scoreFor('h', 82)
+  };
+  // 焦点方向 +8~12 分
+  scores[a.focus] = Math.min(98, scores[a.focus] + ((seed%6)+8));
+
+  // 卦象标题（依据综合分数和数字）
+  const avg = (scores.career+scores.love+scores.wealth+scores.health)/4;
+  const titleIdx = Math.min(TITLES.length-1, Math.floor((avg-70)/3));
+  const title = TITLES[Math.max(0,titleIdx)];
+  const quote = QUOTES[a.mood];
+  const interp = MOOD_INTERP[a.mood];
+
+  // 颜色
+  const color = COLOR_META[a.color];
+
+  // 写入头部
+  const d = new Date();
+  const wd = ["日","一","二","三","四","五","六"][d.getDay()];
+  document.getElementById('rDate').textContent = `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日 · 星期${wd}`;
+  document.getElementById('rTitle').textContent = title;
+  document.getElementById('rTag').textContent = `· ${color.cn} · 本命数 ${a.num} ·`;
+
+  // 摘要卡片
+  document.getElementById('rQuote').textContent = quote;
+  document.getElementById('rInterp').textContent =
+    `${interp} 今日由【${color.cn}】加持，赋你「${color.virtue}」之势，利于${color.boost}。`;
+
+  // 四柱 —— 识别最弱一项，标记为"需悉心照拂"并改用更温婉的措辞
+  const pillarNames = {career:"事业 · 进",love:"情感 · 暖",wealth:"财运 · 旺",health:"身心 · 安"};
+  // 找到分数最低的 key
+  let weakKey = 'career', weakScore = 999;
+  Object.keys(pillarNames).forEach(k=>{
+    if(scores[k] < weakScore){ weakScore = scores[k]; weakKey = k; }
+  });
+  state.weakKey = weakKey;
+  state.weakScore = weakScore;
+
+  const pillarBox = document.getElementById('rPillars');
+  pillarBox.innerHTML='';
+  Object.keys(pillarNames).forEach((k,i)=>{
+    const msg = pick(PILLAR_POOL[k], seed+i);
+    // 最弱项使用温婉提示文案（从 WEAK_HINT 挑）
+    const text = (k === weakKey)
+      ? pick(WEAK_HINT[k], seed+i)
+      : msg.p;
+    const el = document.createElement('div');
+    el.className = 'pillar' + (k===weakKey ? ' weak' : '');
+    el.innerHTML=`
+      <div class="head">
+        <div class="title">${pillarNames[k]}</div>
+        <div class="score">${scores[k]}</div>
+      </div>
+      <div class="meter"><i style="width:${scores[k]}%"></i></div>
+      <p>${text}</p>
+    `;
+    pillarBox.appendChild(el);
+  });
+
+  // 化解之道
+  const rem = document.getElementById('rRemedies');
+  rem.innerHTML='';
+  const r1 = REMEDIES[a.focus];
+  const chosen = [
+    r1[seed%r1.length],
+    r1[(seed+1)%r1.length],
+    r1[(seed+2)%r1.length],
+    MOOD_REMEDY[a.mood]
+  ];
+  // 去重（若前面有与 mood 重合）
+  const seen = new Set();
+  chosen.filter(x=>{
+    if(!x) return false;
+    if(seen.has(x.t)) return false;
+    seen.add(x.t);return true;
+  }).forEach(r=>{
+    const el=document.createElement('div');
+    el.className='remedy';
+    el.innerHTML=`
+      <div class="ic">${r.ic}</div>
+      <div class="body"><h4>${r.t}</h4><p>${r.d}</p></div>
+    `;
+    rem.appendChild(el);
+  });
+
+  // 幸运
+  const luckyBox = document.getElementById('rLucky');
+  const hour = pick(LUCKY_HOUR, seed);
+  const dir  = pick(LUCKY_DIR, seed>>2);
+  luckyBox.innerHTML = `
+    <div class="item">
+      <div class="k">吉 色</div>
+      <div class="v"><span class="color-chip" style="background:${color.css};color:${color.css}"></span>${color.cn}</div>
+    </div>
+    <div class="item">
+      <div class="k">吉 时</div>
+      <div class="v">${hour}</div>
+    </div>
+    <div class="item">
+      <div class="k">吉 位</div>
+      <div class="v">${dir}</div>
+    </div>
+  `;
+
+  // 三件事 & 心咒
+  const acts = [];
+  const used = new Set();
+  for(let i=0;acts.length<3 && i<20;i++){
+    const x = ACTION_POOL[(seed+i*3)%ACTION_POOL.length];
+    if(!used.has(x)){ acts.push(x); used.add(x); }
+  }
+  const mantra = pick(MANTRAS, seed>>4);
+  acts.push(`在心中默念今日心咒：「${mantra}」`);
+
+  const list = document.getElementById('rActions');
+  list.innerHTML='';
+  acts.forEach((t,i)=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<span class="num">${i+1}</span><span>${t}</span>`;
+    list.appendChild(li);
+  });
+
+  // 渲染付费/解锁区域
+  renderUnlockArea(seed);
+}
+
+/* ================= 其他 ================= */
+function restart(){
+  state.step=0; state.answers={};
+  state.unlocked=false;
+  state.weakKey=null;
+  document.getElementById('deepBox').style.display='none';
+  document.getElementById('unlockBox').innerHTML='';
+  go('home');
+}
+function share(){
+  const t = document.getElementById('rTitle').textContent;
+  const q = document.getElementById('rQuote').textContent;
+  const text = `我今日的心签：${t} —— ${q} #吉光日签`;
+  if(navigator.share){
+    navigator.share({title:'吉光日签 · 我的今日心签',text}).catch(()=>{});
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(()=>{
+      alert('已复制今日心语，快去分享给朋友吧 ✨');
+    }).catch(()=>alert(text));
+  } else {
+    alert(text);
+  }
+}
+
+/* ================= 付费解锁 ================= */
+// 本次"结果ID"（答案+日期）用作解锁标记 key
+function resultKey(){
+  return 'fortune_unlock_'+hash(JSON.stringify(state.answers)+new Date().toDateString());
+}
+
+function renderUnlockArea(seed){
+  const focusName = {career:"事业",love:"情感",wealth:"财运",health:"身心"}[state.weakKey] || "此方向";
+  // 已解锁（之前支付过） —— 直接渲染深度方案
+  const key = resultKey();
+  if(localStorage.getItem(key) === '1'){
+    state.unlocked = true;
+    document.getElementById('unlockBox').innerHTML = '';
+    renderDeepPlan(seed);
+    return;
+  }
+  // 未解锁 —— 渲染付费卡
+  const box = document.getElementById('unlockBox');
+  box.innerHTML = `
+    <div class="unlock-card">
+      <div class="badge">· 深 度 指 引 ·</div>
+      <h4>${focusName}方向的专属心灵指引</h4>
+      <p class="lead">
+        本次心签中，<b style="color:#fff">${focusName}</b>一项的气机略需多一份呵护。<br/>
+        为你精心准备了一份「七日心灵指引」，按它执行，自会柔光渐显、诸事顺遂。
+      </p>
+      <ul>
+        <li>七日行动表</li>
+        <li>两件专属开运物</li>
+        <li>吉位仪轨指引</li>
+        <li>深度能量心咒</li>
+      </ul>
+      <button class="unlock-cta" onclick="openPay()">
+        <div class="price"><span class="unit">¥</span>6.6<span class="old">¥28</span></div>
+        <div class="go">立 即 解 锁</div>
+      </button>
+      <div class="unlock-meta">
+        <span>🔒 一次支付，永久查阅</span>
+        <span>⭐ 已有 12,438 人开启</span>
+      </div>
+    </div>
+  `;
+}
+
+function openPay(){
+  document.getElementById('payStep1').style.display='';
+  document.getElementById('payStep2').style.display='none';
+  document.getElementById('payStep3').style.display='none';
+  document.getElementById('payModal').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closePay(ev){
+  // 支付中禁止关闭
+  if(document.getElementById('payStep2').style.display !== 'none') return;
+  document.getElementById('payModal').classList.remove('show');
+  document.body.style.overflow='';
+}
+function selectWay(el){
+  document.querySelectorAll('.pay-way').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+}
+function doPay(){
+  // 模拟支付流程：切到 loading，1.5s 后切到成功，0.9s 后关闭并渲染深度方案
+  document.getElementById('payStep1').style.display='none';
+  document.getElementById('payStep2').style.display='';
+  setTimeout(()=>{
+    document.getElementById('payStep2').style.display='none';
+    document.getElementById('payStep3').style.display='';
+    // 记录本次已解锁
+    try{ localStorage.setItem(resultKey(),'1'); }catch(e){}
+    setTimeout(()=>{
+      document.getElementById('payModal').classList.remove('show');
+      document.body.style.overflow='';
+      document.getElementById('unlockBox').innerHTML='';
+      const seed = hash(JSON.stringify(state.answers)+new Date().toDateString());
+      renderDeepPlan(seed);
+      // 滚到深度方案
+      setTimeout(()=>{
+        document.getElementById('deepBox').scrollIntoView({behavior:'smooth',block:'start'});
+      },120);
+    },900);
+  },1500);
+}
+
+/* ================= 深度方案渲染 ================= */
+function renderDeepPlan(seed){
+  const focus = state.weakKey || state.answers.focus || 'career';
+  const focusName = {career:"事业",love:"情感",wealth:"财运",health:"身心"}[focus];
+  const plan = DEEP_PLAN[focus];
+  const charms = CHARMS[focus];
+  const ritual = RITUAL_BASE[focus];
+  const chant = DEEP_CHANT[focus];
+
+  const box = document.getElementById('deepBox');
+  box.style.display='';
+  box.innerHTML = `
+    <div class="section-title">
+      <span class="dot"></span><h3>深 度 化 解 方 案</h3><span class="line"></span>
+    </div>
+
+    <div class="deep-card" style="position:relative">
+      <div class="unlocked-stamp">✓ 已 解 锁</div>
+      <h4><span class="tag">七日</span>${focusName}回春行动表</h4>
+      <p style="color:var(--ink-dim);font-size:13px;line-height:1.8;margin:0 0 10px;">${plan.intro}</p>
+      <div class="week-grid">
+        ${plan.days.map(d=>`
+          <div class="day"><div class="d">${d.wd.replace('第','').replace('日','')}日</div><div class="ic">${d.ic}</div><div class="t">${d.t.replace(/ · /,'')}</div></div>
+        `).join('')}
+      </div>
+      <ul class="week-list">
+        ${plan.days.map(d=>`
+          <li><div class="wd">${d.wd}</div><div class="wc"><b style="color:var(--gold-soft)">${d.t}</b>　${d.c}</div></li>
+        `).join('')}
+      </ul>
+    </div>
+
+    <div class="deep-card">
+      <h4><span class="tag">开运</span>两件贴身护持</h4>
+      <div class="charms">
+        ${charms.map(c=>`
+          <div class="charm"><div class="ic">${c.ic}</div><div class="n">${c.n}</div><div class="d">${c.d}</div></div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="deep-card">
+      <h4><span class="tag">仪轨</span>吉位加持三步法</h4>
+      <ul class="ritual-list">
+        <li><div class="k">吉 位</div><div>面朝 <b style="color:#fff">${ritual.pos}</b> 方向，最宜加持。</div></li>
+        <li><div class="k">吉 时</div><div>选在 <b style="color:#fff">${ritual.time}</b> 进行，能量最盛。</div></li>
+        <li><div class="k">做 法</div><div>${ritual.act}</div></li>
+      </ul>
+    </div>
+
+    <div class="deep-card">
+      <h4><span class="tag">心咒</span>每日晨起默念三次</h4>
+      <div class="chant">
+        <div class="title">深 度 心 咒</div>
+        <div class="text">${chant}</div>
+        <div class="hint">默念时把手放在胸口，感受内在被点亮</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============ 轻量埋点 SDK ============ */
+var JG = (function(){
+  var KEY='jg_visitor';
+  var SID_KEY='jg_sid';
+  var vid=localStorage.getItem(KEY);
+  if(!vid){ vid='v_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); localStorage.setItem(KEY,vid); }
+  var sid=sessionStorage.getItem(SID_KEY);
+  if(!sid){ sid='s_'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); sessionStorage.setItem(SID_KEY,sid); }
+  var queue=[], timer=null, ENDPOINT='/api/track';
+  function flush(){
+    if(!queue.length) return;
+    var batch=queue.splice(0,queue.length);
+    try{
+      var body=JSON.stringify({events:batch});
+      if(navigator.sendBeacon){
+        navigator.sendBeacon(ENDPOINT, new Blob([body],{type:'application/json'}));
+      }else{
+        fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:body,keepalive:true}).catch(function(){});
+      }
+    }catch(e){}
+  }
+  function track(event, props){
+    queue.push({
+      event: event,
+      props: props||{},
+      vid: vid,
+      sid: sid,
+      ts: Date.now(),
+      path: location.pathname,
+      ref: document.referrer||'',
+      ua: navigator.userAgent,
+      w: window.innerWidth, h: window.innerHeight
+    });
+    if(timer) clearTimeout(timer);
+    timer=setTimeout(flush, 600);
+  }
+  window.addEventListener('pagehide', flush);
+  window.addEventListener('beforeunload', flush);
+  return { track: track, flush: flush, vid: vid, sid: sid };
+})();
+
+/* 页面首次加载 */
+JG.track('page_view',{title:document.title});
+
+/* 包装关键函数以注入埋点（在原函数定义之后执行） */
+(function(){
+  var _startDivining=window.startDivining;
+  window.startDivining=function(){ JG.track('start_divining',{answers:state.answers}); return _startDivining.apply(this,arguments); };
+
+  var _go=window.go;
+  window.go=function(view,step){ JG.track('view_change',{view:view,step:step||0}); return _go.apply(this,arguments); };
+
+  var _openPay=window.openPay;
+  window.openPay=function(){ JG.track('unlock_click',{weak:state.weakKey,score:state.weakScore}); return _openPay.apply(this,arguments); };
+
+  var _doPay=window.doPay;
+  window.doPay=function(){ JG.track('pay_confirm',{amount:6.6,weak:state.weakKey}); return _doPay.apply(this,arguments); };
+
+  var _restart=window.restart;
+  window.restart=function(){ JG.track('restart',{}); return _restart.apply(this,arguments); };
+
+  var _share=window.share;
+  if(_share){ window.share=function(){ JG.track('share_click',{}); return _share.apply(this,arguments); }; }
+})();
+
+/* 结果页曝光 */
+(function(){
+  var _compute=window.computeResult;
+  if(_compute){
+    window.computeResult=function(){
+      var r=_compute.apply(this,arguments);
+      JG.track('result_show',{answers:state.answers, weak:state.weakKey, score:state.weakScore});
+      return r;
+    };
+  }
+})();
+</script>
+</body>
+</html>
